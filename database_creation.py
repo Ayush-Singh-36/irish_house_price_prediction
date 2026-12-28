@@ -14,6 +14,7 @@ print("Description\n")
 print(data1.describe)
 print("Few Starting values\n")
 print(data1.head())
+data1 = data1.drop(columns = ["half_year"])
 
 print("\ndata2")
 print("Information\n")
@@ -22,6 +23,7 @@ print("Description\n")
 print(data2.describe)
 print("Few Starting values\n")
 print(data2.head())
+data2 = data2.drop(columns = ["half_year"])
 
 print("\ndata3")
 print("Information\n")
@@ -44,7 +46,3 @@ print(dataframe.describe)
 con = create_engine('mysql+pymysql://root@localhost/mlops')
 dataframe.to_sql(name = 'irish_houses', con = con, if_exists = 'replace', index = False)
 print("Database has been created, successfully!")
-
-# store it to a csv file too for further manipulation
-dataframe.to_csv('irish_houses.csv', index = False)
-print("Your CSV file is created too!")
