@@ -22,9 +22,8 @@ print(dataframe.describe())
 print(dataframe.head())
 
 # divide the dataset
-dataframe1 = dataframe.drop(columns = ["rent_euro_x"])
-x = dataframe1.drop(columns = ["rent_euro_y"])
-y = dataframe1["rent_euro_y"]
+x = dataframe.drop(columns = ["rent_euro_y"])
+y = dataframe["rent_euro_y"]
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size = 0.2, random_state = 42)
 categorical_cols = x_train.select_dtypes(include = ["object"]).columns.tolist()
 numerical_cols = x_train.select_dtypes(include = ["number"]).columns.tolist()
@@ -48,9 +47,11 @@ print(f"\n\nR2: {r2}")
 print(f"\nMAE: {mae}")
 print(f"\nMSE: {mse}")
 
+# Save model artifacts in a joblib file
 artifacts = {
     "model": model,
     "preprocessor": preprocessor
 }
 joblib.dump(artifacts, "model_artifacts.joblib")
+dataframe.to_csv("sample_data.csv", index = False)
 print("Model artifacts saved successfully!")
