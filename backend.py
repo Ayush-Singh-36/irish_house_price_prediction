@@ -1,12 +1,22 @@
 # list all the modules which you need to import
-lazy from fastapi import FastAPI, HTTPException
-lazy from pydantic import BaseModel, Field
-lazy import joblib
-lazy import pandas as pd
-lazy import json
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+import joblib
+import pandas as pd
+import json
 
 # start creating app and page
 app = FastAPI()
+
+# Enable CORS for frontend (allow all origins for development)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # In production, specify exact origin like "http://localhost:5500"
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # load the model artifacts
 artifacts = joblib.load("model_artifacts.joblib")
@@ -20,14 +30,12 @@ with open("metadata.json") as f:
 class features(BaseModel):
     time_period: int = Field(ge = 1, le = 11)
     property_type_x: str = Field(min_length = 9, max_length = 19)
-    bedrooms_x: str = Field(min_length = 7, max_length = 13)
     bedrooms_num: float = Field(ge = 1.0, le = 4.0)
     is_county_aggregate_x: bool = Field(default = False)
     year_y: int = Field(ge = 2020, le = 2025)
     half_y: int = Field(ge = 1, le = 2)
     province_y: str = Field(min_length = 6, max_length = 8)
     area_y: str = Field(min_length = 4, max_length = 9)
-    is_dublin_y: bool = Field(default = False)
     is_city_y: bool = Field(default = False)
 
 # assign the page its attributes
@@ -44,10 +52,11 @@ def home(payload: features):
         prediction = model.predict(processed_data)
         return {
             "Results": float(prediction[0]),
-            "Expect": f"Considering the error of $25.396 you can expect between: ${prediction - 25.396} - ${prediction + 25.396}"
+            "Expect": f"Considering the error of $25.392 you can expect between: ${prediction - 25.392} - ${prediction + 25.392}"
         }
     except Exception as e:
         raise HTTPException(
             status_code = 500,
             detail = f"You got an error which came out to be {str(e)}"
         )
+
