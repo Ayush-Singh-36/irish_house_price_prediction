@@ -19,14 +19,6 @@
         "Semi detached house",
         "Terrace house"
     ],
-    "bedrooms_x": [
-        "1 to 2 bed",
-        "1 to 3 bed",
-        "Four plus bed",
-        "One bed",
-        "Three bed",
-        "Two bed"
-    ],
     "bedrooms_num": [
         1.0,
         1.5,
@@ -371,10 +363,6 @@
         "Westmeath",
         "Wexford",
         "Wicklow"
-    ],
-    "is_dublin_y": [
-        0,
-        1
     ],
     "is_city_y": [
         0,
