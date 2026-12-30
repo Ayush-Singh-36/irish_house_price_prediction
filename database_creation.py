@@ -41,7 +41,7 @@ data1 = data1.drop(columns = "bedrooms_num")
 dataframe = pd.merge(data2, data1, on = ['county', 'time_period'], how = "left")
 print(dataframe.info())
 print(dataframe.describe)
-dataframe = dataframe.drop(columns = ["rent_euro_x", "year_x", "half_x", "province_x", "area_x", "location_x", "is_dublin_x", "is_city_x", "county", "location_y", "property_type_y", "bedrooms_y", "is_county_aggregate_y"])
+dataframe = dataframe.drop(columns = ["rent_euro_x", "year_x", "half_x", "province_x", "area_x", "location_x", "is_dublin_x", "is_city_x", "bedrooms_x", "county", "location_y", "property_type_y", "bedrooms_y", "is_county_aggregate_y", "is_dublin_y"])
 print(dataframe.head())
 print("\ndataframe ", dataframe.info())
 # create database and connect it
