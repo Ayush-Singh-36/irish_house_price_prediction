@@ -8,6 +8,10 @@ A complete Machine Learning pipeline for predicting Irish house rental prices us
 - [Architecture](#architecture)
 - [Data Sources](#data-sources)
 - [Data Processing Pipeline](#data-processing-pipeline)
+  - [1. Database Creation](#1-database-creation-database_creationpy)
+  - [2. Data Visualization](#2-data-visualization)
+  - [3. Categorization](#3-categorization-categorizationpy)
+  - [4. Model Training](#4-model-training-model_trainingpy)
 - [Model Training](#model-training)
 - [Model Performance & Error Analysis](#model-performance--error-analysis)
 - [API Documentation](#api-documentation)
@@ -111,7 +115,7 @@ This project predicts **monthly rental prices (in Euros)** for residential prope
 
 ## 🔄 Data Processing Pipeline
 
-### 1. Database Creation (`database_creation.py`)
+### 1. Database Creation (`database_creation.py`) {#1-database-creation-database_creationpy}
 
 ```python
 # Merge strategy:
@@ -125,13 +129,43 @@ This project predicts **monthly rental prices (in Euros)** for residential prope
 
 **Result**: Unified dataset with features from both aggregate and specific data.
 
-### 2. Categorization (`categorization.py`)
+### 2. Data Visualization {#2-data-visualization}
+
+Exploratory Data Analysis (EDA) visualizations generated during the data processing phase:
+
+#### 📊 EDA Charts
+
+| Visualization | Description |
+|---------------|-------------|
+| **Sheet 1** | Distribution of rent prices across counties and property types |
+| **Sheet 2** | Temporal trends in rental prices (2020-2025) |
+| **Sheet 3** | Geographic heatmap of rent by province and area |
+| **Sheet 4** | Feature correlation matrix and pairwise relationships |
+
+![Sheet 1 - Rent Distribution](visualizations/sheet1.png)
+*Figure 1: Rent price distribution by county and property type*
+
+![Sheet 2 - Temporal Trends](visualizations/sheet2.png)
+*Figure 2: Rental price trends over time periods (2020-2025)*
+
+![Sheet 3 - Geographic Heatmap](visualizations/sheet3.png)
+*Figure 3: Geographic distribution of rent prices across Irish provinces*
+
+![Sheet 4 - Correlation Matrix](visualizations/sheet4.png)
+*Figure 4: Feature correlation matrix and pairwise scatter plots*
+
+#### 🎬 Model Preview Video
+
+[![Model Preview](visualizations/model_preview.png)](https://youtube.com/watch?v=YOUR_VIDEO_ID_HERE)
+*Click the thumbnail above to watch the model training and prediction walkthrough video (YouTube URL to be added)*
+
+### 3. Categorization (`categorization.py`) {#3-categorization-categorizationpy}
 
 - Connects to MySQL
 - Extracts unique values for each column
 - Saves to `metadata.json` for frontend validation & dropdowns
 
-### 3. Model Training (`model_training.py`)
+### 4. Model Training (`model_training.py`) {#4-model-training-model_trainingpy}
 
 ```python
 # Preprocessing Pipeline:
