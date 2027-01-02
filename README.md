@@ -156,7 +156,7 @@ Exploratory Data Analysis (EDA) visualizations generated during the data process
 
 #### 🎬 Model Preview Video
 
-[![Model Preview](visualizations/model_preview.png)](https://youtube.com/watch?v=YOUR_VIDEO_ID_HERE)
+[![Model Preview]https://www.youtube.com/watch?v=Ws_ZBwcvyow
 *Click the thumbnail above to watch the model training and prediction walkthrough video (YouTube URL to be added)*
 
 ### 3. Categorization (`categorization.py`) {#3-categorization-categorizationpy}
